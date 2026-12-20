@@ -45,7 +45,7 @@ function UploadPage() {
     try {
 
       const response = await axios.post(
-        "http://localhost:5000/api/upload",
+        "https://smart-traffic-backend-xvbs.onrender.com/api/upload",
         formData
       );
 
