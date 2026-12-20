@@ -25,7 +25,7 @@ function Reports() {
 
       try {
         const response = await axios.get(
-          "http://localhost:5000/api/analytics"
+          "https://smart-traffic-backend-xvbs.onrender.com/api/analytics"
         );
 
         setData(response.data);
