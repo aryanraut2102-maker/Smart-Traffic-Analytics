@@ -1,0 +1,106 @@
+{
+    "total_records": 48204,
+    "average_traffic": 3259.82,
+    "median_traffic": 3380.0,
+    "maximum_traffic": 7280,
+    "minimum_traffic": 0,
+    "standard_deviation": 1986.86,
+    "hourly_traffic": [
+        {
+            "hour": 0,
+            "traffic": 834.78
+        },
+        {
+            "hour": 1,
+            "traffic": 516.45
+        },
+        {
+            "hour": 2,
+            "traffic": 388.35
+        },
+        {
+            "hour": 3,
+            "traffic": 371.09
+        },
+        {
+            "hour": 4,
+            "traffic": 702.55
+        },
+        {
+            "hour": 5,
+            "traffic": 2094.57
+        },
+        {
+            "hour": 6,
+            "traffic": 4140.5
+        },
+        {
+            "hour": 7,
+            "traffic": 4740.18
+        },
+        {
+            "hour": 8,
+            "traffic": 4587.5
+        },
+        {
+            "hour": 9,
+            "traffic": 4385.28
+        },
+        {
+            "hour": 10,
+            "traffic": 4184.67
+        },
+        {
+            "hour": 11,
+            "traffic": 4465.88
+        },
+        {
+            "hour": 12,
+            "traffic": 4718.29
+        },
+        {
+            "hour": 13,
+            "traffic": 4714.94
+        },
+        {
+            "hour": 14,
+            "traffic": 4931.89
+        },
+        {
+            "hour": 15,
+            "traffic": 5240.52
+        },
+        {
+            "hour": 16,
+            "traffic": 5663.76
+        },
+        {
+            "hour": 17,
+            "traffic": 5310.08
+        },
+        {
+            "hour": 18,
+            "traffic": 4263.72
+        },
+        {
+            "hour": 19,
+            "traffic": 3276.39
+        },
+        {
+            "hour": 20,
+            "traffic": 2834.67
+        },
+        {
+            "hour": 21,
+            "traffic": 2668.94
+        },
+        {
+            "hour": 22,
+            "traffic": 2199.41
+        },
+        {
+            "hour": 23,
+            "traffic": 1469.14
+        }
+    ]
+}
