@@ -20,45 +20,46 @@ import {
   ResponsiveContainer
 } from "recharts";
 
-function Analytics() {
+const API_BASE_URL = "https://smart-traffic-backend-xvbs.onrender.com";
 
+function Analytics() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
-
     const fetchAnalytics = async () => {
-
       try {
         const response = await axios.get(
-          "http://localhost:5000/api/analytics"
+          `${API_BASE_URL}/api/analytics`
         );
 
         setData(response.data);
-
       } catch (err) {
+        console.error("Analytics API Error:", err);
         setError("Unable to connect to analytics API.");
       } finally {
         setLoading(false);
       }
-
     };
 
     fetchAnalytics();
-
   }, []);
 
   if (loading) {
-    return <div className="glass-card" style={{padding: "30px"}}>
-      Loading actual traffic analytics...
-    </div>;
+    return (
+      <div className="glass-card" style={{ padding: "30px" }}>
+        Loading actual traffic analytics...
+      </div>
+    );
   }
 
-  if (error) {
-    return <div className="glass-card" style={{padding: "30px"}}>
-      {error}
-    </div>;
+  if (error || !data) {
+    return (
+      <div className="glass-card" style={{ padding: "30px" }}>
+        {error || "No analytics data available."}
+      </div>
+    );
   }
 
   const metrics = [
@@ -88,35 +89,35 @@ function Analytics() {
     }
   ];
 
-  const chartData = data.hourly_traffic.map(item => ({
+  const chartData = data.hourly_traffic.map((item) => ({
     hour: `${String(item.hour).padStart(2, "0")}:00`,
     traffic: item.traffic
   }));
 
   return (
-
     <div className="analytics-page">
 
       <div className="dashboard-heading">
         <div>
           <p className="eyebrow">DATA INTELLIGENCE MODULE</p>
           <h1>Traffic Analytics</h1>
-          <p>Real statistical insights from the traffic dataset.</p>
+          <p>
+            Real statistical insights from the traffic dataset.
+          </p>
         </div>
       </div>
 
       {/* Statistics Cards */}
 
       <div className="stats-grid">
-
         {metrics.map((item) => {
-
           const Icon = item.icon;
 
           return (
-
-            <div className="stat-card glass-card" key={item.title}>
-
+            <div
+              className="stat-card glass-card"
+              key={item.title}
+            >
               <div className="stat-top">
                 <span>{item.title}</span>
 
@@ -130,13 +131,9 @@ function Analytics() {
               <p className="stat-change">
                 Actual dataset statistics
               </p>
-
             </div>
-
           );
-
         })}
-
       </div>
 
       {/* Hourly Traffic Chart */}
@@ -146,16 +143,16 @@ function Analytics() {
         <div className="chart-header">
           <div>
             <h3>Hourly Traffic Analysis</h3>
-            <p>Average traffic volume across 24 hours</p>
+            <p>
+              Average traffic volume across 24 hours
+            </p>
           </div>
 
           <Clock size={22} />
         </div>
 
         <div className="chart-container">
-
           <ResponsiveContainer width="100%" height="100%">
-
             <AreaChart data={chartData}>
 
               <defs>
@@ -188,12 +185,12 @@ function Analytics() {
               <XAxis
                 dataKey="hour"
                 stroke="#8995ae"
-                tick={{fontSize: 11}}
+                tick={{ fontSize: 11 }}
               />
 
               <YAxis
                 stroke="#8995ae"
-                tick={{fontSize: 11}}
+                tick={{ fontSize: 11 }}
               />
 
               <Tooltip
@@ -214,14 +211,12 @@ function Analytics() {
               />
 
             </AreaChart>
-
           </ResponsiveContainer>
-
         </div>
 
       </div>
 
-      {/* Additional Statistics */}
+      {/* Statistical Summary */}
 
       <div className="glass-card analytics-info">
 
@@ -229,32 +224,38 @@ function Analytics() {
 
         <div className="analytics-summary-row">
           <span>Minimum Traffic</span>
-          <strong>{data.minimum_traffic.toLocaleString("en-IN")}</strong>
+          <strong>
+            {data.minimum_traffic.toLocaleString("en-IN")}
+          </strong>
         </div>
 
         <div className="analytics-summary-row">
           <span>Standard Deviation</span>
-          <strong>{data.standard_deviation.toLocaleString("en-IN")}</strong>
+          <strong>
+            {data.standard_deviation.toLocaleString("en-IN")}
+          </strong>
         </div>
 
         <div className="analytics-summary-row">
           <span>Dataset Records</span>
-          <strong>{data.total_records.toLocaleString("en-IN")}</strong>
+          <strong>
+            {data.total_records.toLocaleString("en-IN")}
+          </strong>
         </div>
 
         <div className="analytics-summary-row">
           <span>Analysis Status</span>
+
           <strong className="analytics-success">
-            <ArrowUpRight size={16} /> Connected
+            <ArrowUpRight size={16} />
+            Connected
           </strong>
         </div>
 
       </div>
 
     </div>
-
   );
-
 }
 
 export default Analytics;
