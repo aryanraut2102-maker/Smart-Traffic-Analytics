@@ -7,6 +7,8 @@ import {
   Wind
 } from "lucide-react";
 
+const API_BASE_URL = "https://smart-traffic-backend-xvbs.onrender.com";
+
 function Prediction() {
   const [form, setForm] = useState({
     temp: 288.5,
@@ -39,7 +41,7 @@ function Prediction() {
 
     try {
       const response = await axios.post(
-        "http://localhost:5000/api/predict",
+        `${API_BASE_URL}/api/predict`,
         Object.fromEntries(
           Object.entries(form).map(([key, value]) => [
             key,
@@ -50,7 +52,13 @@ function Prediction() {
 
       setPrediction(response.data.predicted_traffic);
     } catch (err) {
-      setError("Prediction failed. Check backend and trained model.");
+      console.error("Prediction API error:", err.response?.data || err.message);
+      setError(
+        err.response?.data?.details ||
+        err.response?.data?.error ||
+        err.message ||
+        "Prediction failed."
+      );
     } finally {
       setLoading(false);
     }
@@ -69,7 +77,6 @@ function Prediction() {
 
   return (
     <div className="prediction-page">
-
       <div className="dashboard-heading">
         <div>
           <p className="eyebrow">MACHINE LEARNING MODULE</p>
@@ -79,23 +86,18 @@ function Prediction() {
       </div>
 
       <div className="glass-card prediction-form-card">
-
         <h2>
           <BrainCircuit size={23} />
           Prediction Parameters
         </h2>
 
         <form onSubmit={handlePredict}>
-
           <div className="prediction-grid">
-
             {fields.map(([name, label, Icon]) => (
               <div className="prediction-field" key={name}>
                 <label>{label}</label>
-
                 <div className="prediction-input">
                   <Icon size={18} />
-
                   <input
                     type="number"
                     name={name}
@@ -107,7 +109,6 @@ function Prediction() {
                 </div>
               </div>
             ))}
-
           </div>
 
           <button
@@ -117,7 +118,6 @@ function Prediction() {
           >
             {loading ? "ANALYSING..." : "GENERATE PREDICTION"}
           </button>
-
         </form>
 
         {prediction !== null && (
@@ -129,9 +129,7 @@ function Prediction() {
         )}
 
         {error && <p className="prediction-error">{error}</p>}
-
       </div>
-
     </div>
   );
 }
