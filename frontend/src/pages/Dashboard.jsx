@@ -24,33 +24,30 @@ import {
 
 import StatCard from "../components/StatCard";
 
-function Dashboard() {
+const API_BASE_URL = "https://smart-traffic-backend-xvbs.onrender.com";
 
+function Dashboard() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
-
     const fetchData = async () => {
-
       try {
         const response = await axios.get(
-          "http://localhost:5000/api/analytics"
+          `${API_BASE_URL}/api/analytics`
         );
 
         setData(response.data);
-
       } catch (err) {
-        setError("Unable to load traffic analytics.");
+        console.error("Dashboard API Error:", err);
+        setError("Unable to load traffic analytics. Please try again.");
       } finally {
         setLoading(false);
       }
-
     };
 
     fetchData();
-
   }, []);
 
   if (loading) {
@@ -61,15 +58,15 @@ function Dashboard() {
     );
   }
 
-  if (error) {
+  if (error || !data) {
     return (
       <div className="glass-card" style={{ padding: "30px" }}>
-        {error}
+        {error || "No analytics data available."}
       </div>
     );
   }
 
-  const hourlyData = data.hourly_traffic.map(item => ({
+  const hourlyData = data.hourly_traffic.map((item) => ({
     time: `${String(item.hour).padStart(2, "0")}:00`,
     traffic: item.traffic
   }));
@@ -106,11 +103,9 @@ function Dashboard() {
   ];
 
   return (
-
     <div className="dashboard">
 
       <div className="dashboard-heading">
-
         <div>
           <p className="eyebrow">
             INTELLIGENT TRANSPORT ANALYTICS
@@ -119,7 +114,7 @@ function Dashboard() {
           <h1>Traffic Intelligence</h1>
 
           <p>
-            Real-time interface with historical dataset insights.
+            Historical traffic dataset insights and analytics.
           </p>
         </div>
 
@@ -127,15 +122,12 @@ function Dashboard() {
           <Activity size={20} />
           <span> DATA CONNECTED</span>
         </div>
-
       </div>
 
       {/* Statistics */}
 
       <div className="stats-grid">
-
         {metrics.map((item) => (
-
           <StatCard
             key={item.title}
             title={item.title}
@@ -144,32 +136,24 @@ function Dashboard() {
             icon={item.icon}
             color={item.color}
           />
-
         ))}
-
       </div>
 
       {/* Main Hourly Chart */}
 
       <div className="glass-card chart-card">
-
         <div className="chart-header">
-
           <div>
             <h3>Hourly Traffic Pattern</h3>
             <p>Average traffic volume across 24 hours</p>
           </div>
 
           <Clock size={22} />
-
         </div>
 
         <div className="chart-container">
-
           <ResponsiveContainer width="100%" height="100%">
-
             <AreaChart data={hourlyData}>
-
               <defs>
                 <linearGradient
                   id="trafficGradient"
@@ -203,9 +187,7 @@ function Dashboard() {
                 tick={{ fontSize: 11 }}
               />
 
-              <YAxis
-                stroke="#8995ae"
-              />
+              <YAxis stroke="#8995ae" />
 
               <Tooltip
                 contentStyle={{
@@ -223,36 +205,26 @@ function Dashboard() {
                 strokeWidth={3}
                 fill="url(#trafficGradient)"
               />
-
             </AreaChart>
-
           </ResponsiveContainer>
-
         </div>
-
       </div>
 
       {/* Traffic Bar Chart */}
 
       <div className="glass-card chart-card">
-
         <div className="chart-header">
-
           <div>
             <h3>Hourly Traffic Comparison</h3>
             <p>Traffic volume distribution by hour</p>
           </div>
 
           <BarChart3 size={22} />
-
         </div>
 
         <div className="chart-container">
-
           <ResponsiveContainer width="100%" height="100%">
-
             <BarChart data={hourlyData}>
-
               <CartesianGrid
                 strokeDasharray="3 3"
                 stroke="#26334f"
@@ -273,32 +245,21 @@ function Dashboard() {
                 fill="#895bff"
                 radius={[5, 5, 0, 0]}
               />
-
             </BarChart>
-
           </ResponsiveContainer>
-
         </div>
-
       </div>
 
       {/* Dataset Information */}
 
       <div className="glass-card analytics-info">
-
         <h3>Dataset Information</h3>
 
-        <p>
-          Dataset: Metro Interstate Traffic Volume
-        </p>
+        <p>Dataset: Metro Interstate Traffic Volume</p>
 
-        <p>
-          Location: Minneapolis–Saint Paul, Minnesota, USA
-        </p>
+        <p>Location: Minneapolis–Saint Paul, Minnesota, USA</p>
 
-        <p>
-          Road: Interstate 94 Westbound
-        </p>
+        <p>Road: Interstate 94 Westbound</p>
 
         <p>
           Total Records: {data.total_records.toLocaleString("en-IN")}
@@ -311,13 +272,10 @@ function Dashboard() {
         <p>
           Standard Deviation: {data.standard_deviation.toLocaleString("en-IN")}
         </p>
-
       </div>
 
     </div>
-
   );
-
 }
 
 export default Dashboard;
